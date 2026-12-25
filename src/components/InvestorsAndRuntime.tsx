@@ -319,129 +319,129 @@ export default function InvestorsAndRuntime() {
             <div className="hidden lg:block" />
             {/* Vertical Timeline Grid: Left rail (-ml-[18px] centers dot/line directly under the Investors corner dot) | Right content */}
             <div className="grid grid-cols-[36px_1fr] gap-x-5 sm:gap-x-7 lg:-ml-[18px]">
-            {/* ===== //01 One runtime. ===== */}
-            <div className="relative flex flex-col items-center pt-1">
-              <span className="font-mono-zd text-[9px] text-[#f3b23a] leading-none mb-2">
+              {/* ===== //01 One runtime. ===== */}
+              <div className="relative flex flex-col items-center pt-1">
+                <span className="font-mono-zd text-[9px] text-[#f3b23a] leading-none mb-2">
                 //01
-              </span>
-              <span className="w-[5px] h-[5px] rounded-full bg-[#f3b23a] shrink-0" />
-              {/* Muted base line + scroll-linked amber fill connecting //01 down to //02 */}
-              <div className="relative w-px flex-1 bg-white/15 mt-1.5 mb-2 min-h-[120px] overflow-hidden">
-                <div
-                  data-fw-line-1
-                  className="absolute inset-x-0 top-0 bottom-0 bg-[#f3b23a] origin-top"
-                />
+                </span>
+                <span className="w-[5px] h-[5px] rounded-full bg-[#f3b23a] shrink-0" />
+                {/* Muted base line + scroll-linked amber fill connecting //01 down to //02 */}
+                <div className="relative w-px flex-1 bg-white/15 mt-1.5 mb-2 min-h-[120px] overflow-hidden">
+                  <div
+                    data-fw-line-1
+                    className="absolute inset-x-0 top-0 bottom-0 bg-[#f3b23a] origin-top"
+                  />
+                </div>
               </div>
-            </div>
 
-            <div className="pb-20 sm:pb-24">
-              <h2
-                data-scrub-trigger="1"
-                className="font-heading text-[48px] sm:text-[60px] md:text-[68px] leading-[0.98] tracking-[-0.025em] text-white font-normal"
-              >
-                <CharRevealText words={STEP_1_WORDS} group="1" />
-              </h2>
-            </div>
+              <div className="pb-20 sm:pb-24">
+                <h2
+                  data-scrub-trigger="1"
+                  className="font-heading text-[48px] sm:text-[60px] md:text-[68px] leading-[0.98] tracking-[-0.025em] text-white font-normal"
+                >
+                  <CharRevealText words={STEP_1_WORDS} group="1" />
+                </h2>
+              </div>
 
-            {/* ===== //02 Every AI surface. + INPUTS Card ===== */}
-            <div className="relative flex flex-col items-center pt-1">
-              <span className="font-mono-zd text-[9px] text-[#f3b23a] leading-none mb-2">
+              {/* ===== //02 Every AI surface. + INPUTS Card ===== */}
+              <div className="relative flex flex-col items-center pt-1">
+                <span className="font-mono-zd text-[9px] text-[#f3b23a] leading-none mb-2">
                 //02
-              </span>
-              <span className="w-[5px] h-[5px] rounded-full bg-[#f3b23a] shrink-0" />
-              {/* Muted base line + scroll-linked amber fill connecting //02 down to //03 */}
-              <div className="relative w-px flex-1 bg-white/15 mt-1.5 mb-2 min-h-[300px] overflow-hidden">
-                <div
-                  data-fw-line-fill
-                  className="absolute inset-x-0 top-0 bottom-0 bg-[#f3b23a] origin-top"
-                />
+                </span>
+                <span className="w-[5px] h-[5px] rounded-full bg-[#f3b23a] shrink-0" />
+                {/* Muted base line + scroll-linked amber fill connecting //02 down to //03 */}
+                <div className="relative w-px flex-1 bg-white/15 mt-1.5 mb-2 min-h-[300px] overflow-hidden">
+                  <div
+                    data-fw-line-fill
+                    className="absolute inset-x-0 top-0 bottom-0 bg-[#f3b23a] origin-top"
+                  />
+                </div>
+                <span className="w-[5px] h-[5px] rounded-full bg-[#f3b23a] shrink-0" />
               </div>
-              <span className="w-[5px] h-[5px] rounded-full bg-[#f3b23a] shrink-0" />
-            </div>
 
-            <div data-fw-fade className="pb-20 sm:pb-24">
-              <h2
-                data-scrub-trigger="2"
-                className="font-heading text-[48px] sm:text-[60px] md:text-[68px] leading-[0.98] tracking-[-0.025em] text-white font-normal mb-10 sm:mb-12"
-              >
-                <CharRevealText words={STEP_2_WORDS} group="2" />
-              </h2>
-
-              {/* INPUTS Double-Bordered Grid Card */}
-              <div className="max-w-[540px] p-[5px] rounded-[8px] border border-white/[0.08] bg-[#161616]">
-                <div
-                  className="relative rounded-[5px] border border-white/[0.06] px-6 py-5 bg-[#191919]"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
-                    backgroundSize: "18px 18px",
-                  }}
+              <div data-fw-fade className="pb-20 sm:pb-24">
+                <h2
+                  data-scrub-trigger="2"
+                  className="font-heading text-[48px] sm:text-[60px] md:text-[68px] leading-[0.98] tracking-[-0.025em] text-white font-normal mb-10 sm:mb-12"
                 >
-                  <div className="font-mono-zd text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55 pb-4 mb-5 border-b border-white/[0.06]">
-                    Inputs
-                  </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5">
-                    {INPUTS.map((label) => (
-                      <div key={label} className="flex items-center gap-2.5">
-                        <span className="w-[18px] h-[18px] rounded-[3px] bg-[#f3b23a]/15 border border-[#f3b23a]/40 text-[#f3b23a] font-mono-zd text-[7.5px] font-medium flex items-center justify-center shrink-0">
-                          AI
-                        </span>
-                        <span className="font-label text-[11px] font-medium uppercase tracking-[0.04em] text-white/85 whitespace-nowrap">
-                          {label}
-                        </span>
-                      </div>
-                    ))}
+                  <CharRevealText words={STEP_2_WORDS} group="2" />
+                </h2>
+
+                {/* INPUTS Double-Bordered Grid Card */}
+                <div className="max-w-[540px] p-[5px] rounded-[8px] border border-white/[0.08] bg-[#161616]">
+                  <div
+                    className="relative rounded-[5px] border border-white/[0.06] px-6 py-5 bg-[#191919]"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+                      backgroundSize: "18px 18px",
+                    }}
+                  >
+                    <div className="font-mono-zd text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55 pb-4 mb-5 border-b border-white/[0.06]">
+                      Inputs
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5">
+                      {INPUTS.map((label) => (
+                        <div key={label} className="flex items-center gap-2.5">
+                          <span className="w-[18px] h-[18px] rounded-[3px] bg-[#f3b23a]/15 border border-[#f3b23a]/40 text-[#f3b23a] font-mono-zd text-[7.5px] font-medium flex items-center justify-center shrink-0">
+                            AI
+                          </span>
+                          <span className="font-label text-[11px] font-medium uppercase tracking-[0.04em] text-white/85 whitespace-nowrap">
+                            {label}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* ===== //03 Enforcement Statement + OUTPUTS Card ===== */}
-            <div className="relative flex flex-col items-center pt-3">
-              <span className="font-mono-zd text-[9px] text-white/45 leading-none">
+              {/* ===== //03 Enforcement Statement + OUTPUTS Card ===== */}
+              <div className="relative flex flex-col items-center pt-3">
+                <span className="font-mono-zd text-[9px] text-white/45 leading-none">
                 //03
-              </span>
-            </div>
+                </span>
+              </div>
 
-            <div data-fw-fade>
-              <h3
-                data-scrub-trigger="3"
-                className="font-heading text-[26px] sm:text-[30px] md:text-[31px] leading-[1.3] tracking-[-0.015em] text-white font-normal mb-12 sm:mb-14 max-w-[820px]"
-              >
-                <CharRevealText words={STATEMENT_WORDS} group="3" />
-              </h3>
-
-              {/* OUTPUTS Double-Bordered Grid Card */}
-              <div
-                data-fw-outputs
-                className="max-w-[540px] p-[5px] rounded-[8px] border border-white/[0.08] bg-[#161616]"
-              >
-                <div
-                  className="relative rounded-[5px] border border-white/[0.06] px-6 py-5 bg-[#191919]"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
-                    backgroundSize: "18px 18px",
-                  }}
+              <div data-fw-fade>
+                <h3
+                  data-scrub-trigger="3"
+                  className="font-heading text-[26px] sm:text-[30px] md:text-[31px] leading-[1.3] tracking-[-0.015em] text-white font-normal mb-12 sm:mb-14 max-w-[820px]"
                 >
-                  <div className="font-mono-zd text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55 pb-4 mb-5 border-b border-white/[0.06]">
-                    Outputs
-                  </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5">
-                    {OUTPUTS.map((label) => (
-                      <div key={label} className="flex items-center gap-2.5">
-                        <span className="text-[#f3b23a] text-[11px] leading-none shrink-0">
-                          →
-                        </span>
-                        <span className="font-label text-[11px] font-medium uppercase tracking-[0.04em] text-white/85 whitespace-nowrap">
-                          {label}
-                        </span>
-                      </div>
-                    ))}
+                  <CharRevealText words={STATEMENT_WORDS} group="3" />
+                </h3>
+
+                {/* OUTPUTS Double-Bordered Grid Card */}
+                <div
+                  data-fw-outputs
+                  className="max-w-[540px] p-[5px] rounded-[8px] border border-white/[0.08] bg-[#161616]"
+                >
+                  <div
+                    className="relative rounded-[5px] border border-white/[0.06] px-6 py-5 bg-[#191919]"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+                      backgroundSize: "18px 18px",
+                    }}
+                  >
+                    <div className="font-mono-zd text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55 pb-4 mb-5 border-b border-white/[0.06]">
+                      Outputs
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5">
+                      {OUTPUTS.map((label) => (
+                        <div key={label} className="flex items-center gap-2.5">
+                          <span className="text-[#f3b23a] text-[11px] leading-none shrink-0">
+                            →
+                          </span>
+                          <span className="font-label text-[11px] font-medium uppercase tracking-[0.04em] text-white/85 whitespace-nowrap">
+                            {label}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
             </div>
           </div>
         </div>
