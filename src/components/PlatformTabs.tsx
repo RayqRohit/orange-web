@@ -81,32 +81,28 @@ export default function PlatformTabs() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveId(tab.id)}
-                    className={`min-w-[200px] lg:min-w-0 text-left px-5 py-5 border-r lg:border-r-0 border-b border-white/[0.08] transition-colors cursor-pointer ${
-                      isActive
+                    className={`min-w-[200px] lg:min-w-0 text-left px-5 py-5 border-r lg:border-r-0 border-b border-white/[0.08] transition-colors cursor-pointer ${isActive
                         ? "bg-[#1a1a1a]"
                         : "bg-[#090909] hover:bg-[#121212]"
-                    }`}
+                      }`}
                   >
                     <div className="flex items-start gap-2 mb-1">
                       <span
-                        className={`font-mono-zd text-[9px] leading-none pt-[2px] shrink-0 ${
-                          isActive ? "text-[#f3b23a]" : "text-white/40"
-                        }`}
+                        className={`font-mono-zd text-[9px] leading-none pt-[2px] shrink-0 ${isActive ? "text-[#f3b23a]" : "text-white/40"
+                          }`}
                       >
                         {tab.code}
                       </span>
                       <span
-                        className={`font-label text-[12.5px] font-medium uppercase tracking-[0.03em] leading-none ${
-                          isActive ? "text-white" : "text-white/55"
-                        }`}
+                        className={`font-label text-[12.5px] font-medium uppercase tracking-[0.03em] leading-none ${isActive ? "text-white" : "text-white/55"
+                          }`}
                       >
                         {tab.title}
                       </span>
                     </div>
                     <p
-                      className={`font-label text-[12px] leading-[1.35] pl-[31px] mt-1.5 ${
-                        isActive ? "text-white/75" : "text-white/35"
-                      }`}
+                      className={`font-label text-[12px] leading-[1.35] pl-[31px] mt-1.5 ${isActive ? "text-white/75" : "text-white/35"
+                        }`}
                     >
                       {tab.subtitle}
                     </p>
