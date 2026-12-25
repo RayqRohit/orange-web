@@ -1,17 +1,51 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { ZeroDriftMark } from "./Icons";
 
-const INVESTOR_LOGOS = [
-  { name: "a16z speedrun" },
-  { name: "PITCHDRIVE" },
-  { name: "ACTIVE CAPITAL" },
-  { name: "GEEK VENTURES" },
-  { name: "CONVERGE" },
-  { name: "ATLAS" },
-  { name: "FOUNDERS" },
-  { name: "REIGN", img: "/assets/investor-reign.png" },
+const INVESTOR_GROUPS = [
+  [
+    {
+      name: "&&",
+      src: "https://cdn.prod.website-files.com/6a1d868859200783f8e2fb41/6a1dbaa07240986af8d8c026_%26%26logo.svg",
+    },
+    {
+      name: "Atlas SGR",
+      src: "https://cdn.prod.website-files.com/6a1d868859200783f8e2fb41/6a1dba916a8c4c864ca265cf_atlas.svg",
+    },
+    {
+      name: "Founders Future",
+      src: "https://cdn.prod.website-files.com/6a1d868859200783f8e2fb41/6a1dba766fd583e3d4596afe_founders.svg",
+    },
+  ],
+  [
+    {
+      name: "a16z speedrun",
+      src: "https://cdn.prod.website-files.com/6a1d868859200783f8e2fb41/6a1dbae213e32476fe0ddd70_speedrin.svg",
+    },
+    {
+      name: "Reign Ventures",
+      src: "/assets/investor-reign.png",
+    },
+    {
+      name: "PitchDrive",
+      src: "https://cdn.prod.website-files.com/6a1d868859200783f8e2fb41/6a1dbac7c6c95b73e181f24d_pitchdrive.svg",
+    },
+  ],
+  [
+    {
+      name: "Active Capital",
+      src: "https://cdn.prod.website-files.com/6a1d868859200783f8e2fb41/6a1dbabe50737dcbcaa9e7cd_active-capital.svg",
+    },
+    {
+      name: "Geek Ventures",
+      src: "https://cdn.prod.website-files.com/6a1d868859200783f8e2fb41/6a1dbab87d2619c3e2c1cd33_geek.svg",
+    },
+    {
+      name: "Converge",
+      src: "https://cdn.prod.website-files.com/6a1d868859200783f8e2fb41/6a1dbaaff338ddaf9f9b5adc_converge.svg",
+    },
+  ],
 ];
 
 const INPUTS = [
@@ -33,83 +67,91 @@ const OUTPUTS = [
 ];
 
 export default function InvestorsAndRuntime() {
+  const [groupIdx, setGroupIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setGroupIdx((prev) => (prev + 1) % INVESTOR_GROUPS.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, []);
+
+  const visibleCards = [
+    ...INVESTOR_GROUPS[groupIdx],
+    ...INVESTOR_GROUPS[(groupIdx + 1) % INVESTOR_GROUPS.length],
+  ];
+
   return (
     <>
-      {/* Section 2: Investors & Team Pedigree */}
+      {/* Section 2: Investors & Team Pedigree (exact match to Image 2: dark #222, 40/60 split, 3x2 grid with corner dots) */}
       <section
         id="investors"
-        className="w-full bg-white text-black border-b border-black/10 overflow-hidden"
+        className="w-full bg-[#222222] text-white overflow-hidden"
       >
-        <div className="max-w-[1440px] mx-auto px-4 md:px-7 py-16 md:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-[34.5%_65.5%] gap-8 items-start mb-12">
-            <div className="flex items-center gap-2 font-mono-zd text-[11px] uppercase tracking-[0.08em] text-[#ff7114]">
-              <span>//00</span>
-              <span className="text-black/50">Investors</span>
+        <div className="max-w-[1600px] mx-auto px-6 md:px-14 py-24 md:py-32">
+          <div className="grid grid-cols-1 lg:grid-cols-[40%_60%] gap-12 lg:gap-10 items-center">
+            {/* Left Copy Column */}
+            <div className="max-w-[400px]">
+              <h2 className="font-heading text-[40px] sm:text-[48px] leading-[1.06] tracking-[-0.02em] text-white font-normal">
+                Backed by leading
+                <br />
+                AI venture
+                <br />
+                capital companies.
+              </h2>
+              <p className="font-heading text-[18px] sm:text-[19px] leading-[1.35] text-white/50 mt-5 max-w-[330px]">
+                Built by a team from Google DeepMind, Microsoft, Goldman Sachs,
+                and GitHub.
+              </p>
             </div>
-            <h2 className="font-heading text-[32px] sm:text-[42px] leading-[1.08] tracking-[-0.02em] max-w-[680px]">
-              Backed by leading AI venture capital companies.
-            </h2>
-          </div>
 
-          {/* Infinite Logo Marquee */}
-          <div className="relative border-y border-black/10 py-8 overflow-hidden -mx-4 md:-mx-7 px-4 md:px-7">
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white to-transparent z-10" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-white to-transparent z-10" />
+            {/* Right 3x2 Investor Card Grid with Subtle Background Grid & Corner Dots */}
+            <div className="relative p-10 sm:p-14 md:p-16 border border-white/[0.035]">
+              {/* Subtle square grid background (shifted -1px so outer top/left lines never double up) */}
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)",
+                  backgroundSize: "28px 28px",
+                  backgroundPosition: "-1px -1px",
+                }}
+              />
 
-            <div className="zd-marquee-track items-center gap-16 pr-16">
-              {[...INVESTOR_LOGOS, ...INVESTOR_LOGOS].map((logo, idx) => (
-                <div
-                  key={`${logo.name}-${idx}`}
-                  className="flex items-center justify-center min-w-[140px] h-10 opacity-70 hover:opacity-100 transition-opacity"
+              {/* 4 Corner Dots (vector SVG for mathematically perfect crisp circles at any zoom) */}
+              {[
+                "-top-[10px] -left-[10px]",
+                "-top-[10px] -right-[10px]",
+                "-bottom-[10px] -left-[10px]",
+                "-bottom-[10px] -right-[10px]",
+              ].map((pos) => (
+                <svg
+                  key={pos}
+                  viewBox="0 0 20 20"
+                  width="20"
+                  height="20"
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute ${pos} w-[20px] h-[20px] z-20`}
                 >
-                  {logo.img ? (
-                    <img
-                      src={logo.img}
-                      alt={logo.name}
-                      className="h-6 w-auto object-contain grayscale contrast-125"
-                    />
-                  ) : (
-                    <span className="font-label text-[15px] font-semibold tracking-[0.14em] text-black whitespace-nowrap">
-                      {logo.name}
-                    </span>
-                  )}
-                </div>
+                  <circle cx="10" cy="10" r="10" fill="#222222" />
+                  <circle cx="10" cy="10" r="5" fill="#4d4d4d" />
+                </svg>
               ))}
-            </div>
-          </div>
 
-          {/* Team Pedigree Row */}
-          <div className="mt-14 pt-6 grid grid-cols-1 lg:grid-cols-[34.5%_65.5%] gap-8 items-center">
-            <h2 className="text-[20px] sm:text-[22px] leading-[1.35] font-normal text-black/85 max-w-[380px]">
-              Built by a team from Google DeepMind, Microsoft, Goldman Sachs,
-              and GitHub.
-            </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 items-center">
-              <div className="h-14 px-4 rounded-[4px] border border-black/10 flex items-center justify-center bg-[#fafaf9]">
-                <img
-                  src="/assets/logo-google.png"
-                  alt="Google DeepMind"
-                  className="max-h-7 w-auto object-contain opacity-80"
-                />
-              </div>
-              <div className="h-14 px-4 rounded-[4px] border border-black/10 flex items-center justify-center bg-[#fafaf9]">
-                <img
-                  src="/assets/logo-microsoft.png"
-                  alt="Microsoft"
-                  className="max-h-7 w-auto object-contain opacity-80"
-                />
-              </div>
-              <div className="h-14 px-4 rounded-[4px] border border-black/10 flex items-center justify-center bg-[#fafaf9]">
-                <img
-                  src="/assets/logo-goldman.png"
-                  alt="Goldman Sachs"
-                  className="max-h-7 w-auto object-contain opacity-80"
-                />
-              </div>
-              <div className="h-14 px-4 rounded-[4px] border border-black/10 flex items-center justify-center bg-[#fafaf9]">
-                <span className="font-label text-[16px] font-semibold tracking-[-0.02em] text-black/80">
-                  GitHub
-                </span>
+              {/* 3x2 Dark Logo Cards (auto-cycling all 9 investors like Webflow __AB_LOGO_LOOP_INIT__) */}
+              <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-11">
+                {visibleCards.map((card, i) => (
+                  <div
+                    key={`${card.name}-${i}`}
+                    className="h-[118px] sm:h-[136px] rounded-[4px] bg-[#262626] border border-white/[0.08] flex items-center justify-center px-6 hover:bg-[#2d2d2d] transition-all duration-500"
+                  >
+                    <img
+                      src={card.src}
+                      alt={card.name}
+                      className="max-w-[78%] max-h-[42%] object-contain opacity-95 transition-opacity duration-500"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -119,7 +161,7 @@ export default function InvestorsAndRuntime() {
       {/* Section 3: One Runtime. Every AI Surface. */}
       <section
         id="runtime"
-        className="w-full bg-[#0a0a0a] text-white border-b border-white/10 overflow-hidden"
+        className="w-full bg-[#222222] text-white border-b border-white/10 overflow-hidden"
       >
         <div className="max-w-[1440px] mx-auto px-4 md:px-7 py-20 md:py-28">
           {/* Header Row */}

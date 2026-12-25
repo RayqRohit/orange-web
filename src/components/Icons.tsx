@@ -30,12 +30,11 @@ export function ZeroDriftMark({ className = "w-6 h-6" }: { className?: string })
 
 export function ZeroDriftLogo({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 text-white ${className}`}>
-      <ZeroDriftMark className="w-[22px] h-[22px] text-white shrink-0" />
-      <span className="font-label text-[13.5px] font-medium tracking-[0.14em] uppercase leading-none">
-        ZeroDrift
-      </span>
-    </span>
+    <img
+      src="https://cdn.prod.website-files.com/6a16d2a26330dc8d02325ee0/6a183d2cb3979761a0867003_logo.svg"
+      alt="ZeroDrift"
+      className={`h-6 w-auto object-contain select-none ${className}`}
+    />
   );
 }
 
@@ -102,29 +101,24 @@ export function PlayIcon({ className = "w-5 h-5" }: { className?: string }) {
 
 export function NavPrefixArrow() {
   return (
-    <span className="text-[#ff7114] text-[10px] leading-none opacity-85 group-hover:translate-x-0.5 transition-transform">
-      ↳
+    <span className="self-start pb-[8px] flex-shrink-0 flex items-center justify-center">
+      <span className="text-[#f3b23a] text-[8px] font-medium leading-[8px] uppercase whitespace-nowrap">
+        →
+      </span>
     </span>
   );
 }
 
 export function NavChevron({ open = false }: { open?: boolean }) {
   return (
-    <svg
-      viewBox="0 0 12 12"
-      fill="none"
-      className={`w-3 h-3 text-[#ff7114] transition-transform duration-200 ${
-        open ? "rotate-180" : ""
-      }`}
-      aria-hidden="true"
-    >
-      <path
-        d="M3 4.5L6 7.5L9 4.5"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+    <span className="w-[19.2px] h-[19.2px] rounded-[2px] bg-white/10 flex items-center justify-center shrink-0">
+      <img
+        src="https://cdn.prod.website-files.com/6a16d2a26330dc8d02325ee0/6a193ea9cb6467aa2041a322_Caret%20Down%20MD.svg"
+        alt=""
+        className={`w-4 h-4 object-contain transition-transform duration-200 ${
+          open ? "rotate-180" : ""
+        }`}
       />
-    </svg>
+    </span>
   );
 }
