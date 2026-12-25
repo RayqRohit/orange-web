@@ -1,26 +1,182 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Rhymes Display";
+  src: url("https://cdn.prod.website-files.com/6a16d2a26330dc8d02325ee0/6a1947353de2dbc833022fb7_Rhymes%20Display%20Light.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Interdisplay";
+  src: url("https://cdn.prod.website-files.com/6a16d2a26330dc8d02325ee0/6a1949b24b8ad7985448900d_InterDisplay-Regular.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Interdisplay";
+  src: url("https://cdn.prod.website-files.com/6a16d2a26330dc8d02325ee0/6a1be37ee5f5c22bc8405f7a_InterDisplay-Medium.woff2")
+    format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Interdisplay";
+  src: url("https://cdn.prod.website-files.com/6a16d2a26330dc8d02325ee0/6a1be37ea2cdcf4a94abf026_InterDisplay-SemiBold.woff2")
+    format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aeonik";
+  src: url("https://cdn.prod.website-files.com/6a16d2a26330dc8d02325ee0/6a182e4769f2737388b78401_AeonikFonoVF-Regular.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Martian Mono";
+  src: url("https://webflow-files-prod.global.ssl.fastly.net/6a16d2a26330dc8d02325ee0/fonts/6aad8bd49db8118d9677d681-MartianMono-400.woff2")
+    format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --zd-orange: #ff7114;
+  --zd-yellow: #f3b23a;
+  --zd-black: #000000;
+  --zd-dark: #0a0a0a;
+  --zd-dark-mid: #141414;
+  --zd-card: #111111;
+  --zd-border: rgba(255, 255, 255, 0.14);
+  --zd-border-light: rgba(0, 0, 0, 0.12);
+  --zd-white: #ffffff;
+  --zd-light-bg: #f4f4f2;
+  --zd-muted: #9a9a9a;
+  --zd-red: #e73c3c;
+  --zd-green: #2fc91e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-zd-orange: #ff7114;
+  --color-zd-yellow: #f3b23a;
+  --color-zd-dark: #0a0a0a;
+  --color-zd-dark-mid: #141414;
+  --color-zd-red: #e73c3c;
+  --color-zd-green: #2fc91e;
+  --font-heading: "Rhymes Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Interdisplay", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-label: "Aeonik", "Interdisplay", Arial, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0a0a0a;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Interdisplay", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background-color: #ffffff;
+  color: #000000;
+  overflow-x: hidden;
+}
+
+.font-heading {
+  font-family: "Rhymes Display", Georgia, "Times New Roman", serif;
+}
+
+.font-label {
+  font-family: "Aeonik", "Interdisplay", Arial, sans-serif;
+}
+
+.font-mono-zd {
+  font-family: "Martian Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Marquee logo loop */
+@keyframes zd-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.zd-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: zd-marquee 28s linear infinite;
+}
+
+.zd-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Firewall pulsing line */
+@keyframes zd-pulse-down {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(300%);
+    opacity: 0;
+  }
+}
+
+.zd-signal-pulse {
+  animation: zd-pulse-down 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Glass pill button (Click to play) */
+.zd-glass-btn {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.zd-glass-btn:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+/* Subtle dot pattern for dark cards */
+.zd-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Subtle hairline grid for light sections */
+.zd-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
