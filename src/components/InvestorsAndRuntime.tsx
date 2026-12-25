@@ -1,7 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { ZeroDriftMark } from "./Icons";
+import React, { useState, useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const INVESTOR_GROUPS = [
   [
@@ -49,31 +52,173 @@ const INVESTOR_GROUPS = [
 ];
 
 const INPUTS = [
-  "AI Agents",
-  "AI Chat",
-  "AI Systems",
-  "AI Email",
-  "AI Docs",
-  "AI Marketing",
+  "AGENTS",
+  "CHAT",
+  "SYSTEMS",
+  "EMAIL",
+  "DOCS",
+  "MARKETING",
 ];
 
 const OUTPUTS = [
-  "Customers",
-  "Employees",
-  "Counterparties",
-  "AI Agents",
-  "Systems",
-  "Public",
+  "CUSTOMERS",
+  "EMPLOYEES",
+  "COUNTERPARTIES",
+  "AI AGENTS",
+  "SYSTEMS",
+  "PUBLIC",
 ];
+
+const STEP_1_WORDS = "One runtime.".split(" ");
+const STEP_2_WORDS = "Every AI surface.".split(" ");
+
+const STATEMENT_WORDS =
+  "ZeroDrift is an enforcement runtime: it checks every AI message against the rules that apply to your company and fixes or blocks the ones that break them.".split(
+    " "
+  );
+
+function CharRevealText({
+  words,
+}: {
+  words: string[];
+  group?: string;
+}) {
+  const containerRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const chars = Array.from(
+      el.querySelectorAll<HTMLSpanElement>("[data-char]")
+    );
+    if (!chars.length) return;
+
+    let rafId = 0;
+    const update = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // Progress 0 when top hits 85% viewport -> 1 when bottom hits 42% viewport
+      const start = vh * 0.85;
+      const end = vh * 0.42;
+      const total = start - end + rect.height;
+      const progress = Math.min(1, Math.max(0, (start - rect.top) / Math.max(total, 1)));
+
+      const count = chars.length;
+      const spread = 0.22; // smooth feathered transition across adjacent letters
+      for (let i = 0; i < count; i++) {
+        const charStart = (i / count) * (1 - spread);
+        const t = Math.min(1, Math.max(0, (progress - charStart) / spread));
+        const op = 0.16 + t * 0.84;
+        chars[i].style.opacity = op.toFixed(3);
+      }
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  return (
+    <span ref={containerRef} className="inline">
+      {words.map((word, wIdx) => (
+        <span
+          key={`${word}-${wIdx}`}
+          className="inline-block whitespace-nowrap mr-[0.22em] last:mr-0"
+        >
+          {word.split("").map((ch, cIdx) => (
+            <span
+              key={cIdx}
+              data-char
+              className="inline-block will-change-[opacity]"
+              style={{ opacity: 0.16 }}
+            >
+              {ch}
+            </span>
+          ))}
+        </span>
+      ))}
+    </span>
+  );
+}
 
 export default function InvestorsAndRuntime() {
   const [groupIdx, setGroupIdx] = useState(0);
+  const runtimeRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const timer = setInterval(() => {
       setGroupIdx((prev) => (prev + 1) % INVESTOR_GROUPS.length);
     }, 3200);
     return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Smooth fade-in (no blur!) for step 2 & step 3 as you scroll down (reversible on scroll up)
+      gsap.utils.toArray<HTMLElement>("[data-fw-fade]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { autoAlpha: 0, y: 22 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.7,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 86%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      });
+    }, runtimeRef);
+
+    // Direct 60fps scroll-linked progress fill for both amber vertical lines (glued to scroll!)
+    const section = runtimeRef.current;
+    const line1 = section?.querySelector<HTMLElement>("[data-fw-line-1]");
+    const line2 = section?.querySelector<HTMLElement>("[data-fw-line-fill]");
+    let rafId = 0;
+
+    const updateLine = (el: HTMLElement | null | undefined) => {
+      if (!el || !el.parentElement) return;
+      const rect = el.parentElement.getBoundingClientRect();
+      const triggerY = window.innerHeight * 0.56;
+      const progress = Math.min(
+        1,
+        Math.max(0, (triggerY - rect.top) / Math.max(rect.height, 1))
+      );
+      el.style.transform = `scaleY(${progress.toFixed(4)})`;
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        updateLine(line1);
+        updateLine(line2);
+      });
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      ctx.revert();
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const visibleCards = [
@@ -158,107 +303,145 @@ export default function InvestorsAndRuntime() {
         </div>
       </section>
 
-      {/* Section 3: One Runtime. Every AI Surface. */}
+      {/* Section 3: One Runtime. Every AI Surface. (exact match to Image 2 placement & rail geometry) */}
       <section
+        ref={runtimeRef}
         id="runtime"
-        className="w-full bg-[#222222] text-white border-b border-white/10 overflow-hidden"
+        className="w-full text-white overflow-hidden"
+        style={{
+          background:
+            "linear-gradient(180deg, #222222 0%, #1d1d1d 140px, #191919 280px, #191919 100%)",
+        }}
       >
-        <div className="max-w-[1440px] mx-auto px-4 md:px-7 py-20 md:py-28">
-          {/* Header Row */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pb-12 border-b border-white/12">
-            <div>
-              <span className="font-mono-zd text-[11px] text-[#ff7114] block mb-3">
+        {/* Uses the EXACT same max-w-[1600px] px-14 grid-cols-[40%_60%] gap-10 as Investors above so //01 aligns straight under the corner dot! */}
+        <div className="w-full max-w-[1600px] mx-auto px-6 md:px-14 py-24 md:py-32">
+          <div className="grid grid-cols-1 lg:grid-cols-[40%_60%] lg:gap-10">
+            <div className="hidden lg:block" />
+            {/* Vertical Timeline Grid: Left rail (-ml-[18px] centers dot/line directly under the Investors corner dot) | Right content */}
+            <div className="grid grid-cols-[36px_1fr] gap-x-5 sm:gap-x-7 lg:-ml-[18px]">
+            {/* ===== //01 One runtime. ===== */}
+            <div className="relative flex flex-col items-center pt-1">
+              <span className="font-mono-zd text-[9px] text-[#f3b23a] leading-none mb-2">
                 //01
               </span>
-              <h2 className="font-heading text-[42px] sm:text-[56px] leading-[1.03] tracking-[-0.02em]">
-                One runtime.
+              <span className="w-[5px] h-[5px] rounded-full bg-[#f3b23a] shrink-0" />
+              {/* Muted base line + scroll-linked amber fill connecting //01 down to //02 */}
+              <div className="relative w-px flex-1 bg-white/15 mt-1.5 mb-2 min-h-[120px] overflow-hidden">
+                <div
+                  data-fw-line-1
+                  className="absolute inset-x-0 top-0 bottom-0 bg-[#f3b23a] origin-top"
+                />
+              </div>
+            </div>
+
+            <div className="pb-20 sm:pb-24">
+              <h2
+                data-scrub-trigger="1"
+                className="font-heading text-[48px] sm:text-[60px] md:text-[68px] leading-[0.98] tracking-[-0.025em] text-white font-normal"
+              >
+                <CharRevealText words={STEP_1_WORDS} group="1" />
               </h2>
             </div>
-            <div className="md:border-l border-white/12 md:pl-10">
-              <span className="font-mono-zd text-[11px] text-[#ff7114] block mb-3">
+
+            {/* ===== //02 Every AI surface. + INPUTS Card ===== */}
+            <div className="relative flex flex-col items-center pt-1">
+              <span className="font-mono-zd text-[9px] text-[#f3b23a] leading-none mb-2">
                 //02
               </span>
-              <h2 className="font-heading text-[42px] sm:text-[56px] leading-[1.03] tracking-[-0.02em] text-white/90">
-                Every AI surface.
+              <span className="w-[5px] h-[5px] rounded-full bg-[#f3b23a] shrink-0" />
+              {/* Muted base line + scroll-linked amber fill connecting //02 down to //03 */}
+              <div className="relative w-px flex-1 bg-white/15 mt-1.5 mb-2 min-h-[300px] overflow-hidden">
+                <div
+                  data-fw-line-fill
+                  className="absolute inset-x-0 top-0 bottom-0 bg-[#f3b23a] origin-top"
+                />
+              </div>
+              <span className="w-[5px] h-[5px] rounded-full bg-[#f3b23a] shrink-0" />
+            </div>
+
+            <div data-fw-fade className="pb-20 sm:pb-24">
+              <h2
+                data-scrub-trigger="2"
+                className="font-heading text-[48px] sm:text-[60px] md:text-[68px] leading-[0.98] tracking-[-0.025em] text-white font-normal mb-10 sm:mb-12"
+              >
+                <CharRevealText words={STEP_2_WORDS} group="2" />
               </h2>
-            </div>
-          </div>
 
-          {/* Firewall Flow Diagram */}
-          <div className="mt-14 grid grid-cols-1 lg:grid-cols-[1fr_1.4fr_1fr] gap-0 border border-white/12 rounded-[6px] overflow-hidden bg-[#0f0f0f]">
-            {/* Inputs */}
-            <div className="p-7 md:p-8 border-b lg:border-b-0 lg:border-r border-white/12">
-              <div className="font-mono-zd text-[10.5px] uppercase tracking-[0.1em] text-white/45 mb-6">
-                Inputs
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                {INPUTS.map((item) => (
-                  <div
-                    key={item}
-                    className="h-11 px-3.5 rounded-[4px] bg-[#161616] border border-white/10 flex items-center text-[13.5px] font-medium text-white/85"
-                  >
-                    {item}
+              {/* INPUTS Double-Bordered Grid Card */}
+              <div className="max-w-[540px] p-[5px] rounded-[8px] border border-white/[0.08] bg-[#161616]">
+                <div
+                  className="relative rounded-[5px] border border-white/[0.06] px-6 py-5 bg-[#191919]"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+                    backgroundSize: "18px 18px",
+                  }}
+                >
+                  <div className="font-mono-zd text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55 pb-4 mb-5 border-b border-white/[0.06]">
+                    Inputs
                   </div>
-                ))}
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5">
+                    {INPUTS.map((label) => (
+                      <div key={label} className="flex items-center gap-2.5">
+                        <span className="w-[18px] h-[18px] rounded-[3px] bg-[#f3b23a]/15 border border-[#f3b23a]/40 text-[#f3b23a] font-mono-zd text-[7.5px] font-medium flex items-center justify-center shrink-0">
+                          AI
+                        </span>
+                        <span className="font-label text-[11px] font-medium uppercase tracking-[0.04em] text-white/85 whitespace-nowrap">
+                          {label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Center ZeroDrift Enforcement Node */}
-            <div className="relative p-8 md:p-10 flex flex-col items-center justify-center text-center border-b lg:border-b-0 lg:border-r border-white/12 zd-dot-grid overflow-hidden">
-              {/* Vertical orange pulsing line */}
-              <div className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-white/10 overflow-hidden">
-                <div className="w-full h-24 bg-gradient-to-b from-transparent via-[#ff7114] to-transparent zd-signal-pulse" />
-              </div>
+            {/* ===== //03 Enforcement Statement + OUTPUTS Card ===== */}
+            <div className="relative flex flex-col items-center pt-3">
+              <span className="font-mono-zd text-[9px] text-white/45 leading-none">
+                //03
+              </span>
+            </div>
 
-              <div className="relative z-10 inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-black border border-[#ff7114]/50 shadow-[0_0_40px_rgba(255,113,20,0.2)] mb-5">
-                <ZeroDriftMark className="w-5 h-5 text-[#ff7114]" />
-                <span className="font-mono-zd text-[11px] uppercase tracking-[0.12em] text-white">
-                  //03 Enforcement Runtime
-                </span>
-              </div>
-
-              <h3 className="relative z-10 text-[18px] sm:text-[20px] leading-[1.45] text-white/90 max-w-[440px]">
-                ZeroDrift is an enforcement runtime: it checks every AI message
-                against the rules that apply to your company and fixes or blocks
-                the ones that break them.
+            <div data-fw-fade>
+              <h3
+                data-scrub-trigger="3"
+                className="font-heading text-[26px] sm:text-[30px] md:text-[31px] leading-[1.3] tracking-[-0.015em] text-white font-normal mb-12 sm:mb-14 max-w-[820px]"
+              >
+                <CharRevealText words={STATEMENT_WORDS} group="3" />
               </h3>
 
-              <div className="relative z-10 mt-6 flex flex-wrap justify-center gap-2">
-                {["Pass", "Rewrite", "Block", "Escalate"].map((v, i) => (
-                  <span
-                    key={v}
-                    className={`px-3 py-1 rounded-[3px] font-mono-zd text-[10.5px] uppercase tracking-[0.06em] border ${
-                      i === 0
-                        ? "border-[#2fc91e]/40 text-[#2fc91e] bg-[#2fc91e]/10"
-                        : i === 1
-                        ? "border-[#f3b23a]/40 text-[#f3b23a] bg-[#f3b23a]/10"
-                        : i === 2
-                        ? "border-[#e73c3c]/40 text-[#e73c3c] bg-[#e73c3c]/10"
-                        : "border-[#ff7114]/40 text-[#ff7114] bg-[#ff7114]/10"
-                    }`}
-                  >
-                    {v}
-                  </span>
-                ))}
+              {/* OUTPUTS Double-Bordered Grid Card */}
+              <div
+                data-fw-outputs
+                className="max-w-[540px] p-[5px] rounded-[8px] border border-white/[0.08] bg-[#161616]"
+              >
+                <div
+                  className="relative rounded-[5px] border border-white/[0.06] px-6 py-5 bg-[#191919]"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+                    backgroundSize: "18px 18px",
+                  }}
+                >
+                  <div className="font-mono-zd text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55 pb-4 mb-5 border-b border-white/[0.06]">
+                    Outputs
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5">
+                    {OUTPUTS.map((label) => (
+                      <div key={label} className="flex items-center gap-2.5">
+                        <span className="text-[#f3b23a] text-[11px] leading-none shrink-0">
+                          →
+                        </span>
+                        <span className="font-label text-[11px] font-medium uppercase tracking-[0.04em] text-white/85 whitespace-nowrap">
+                          {label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
-
-            {/* Outputs */}
-            <div className="p-7 md:p-8">
-              <div className="font-mono-zd text-[10.5px] uppercase tracking-[0.1em] text-white/45 mb-6">
-                Outputs
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                {OUTPUTS.map((item) => (
-                  <div
-                    key={item}
-                    className="h-11 px-3.5 rounded-[4px] bg-[#161616] border border-white/10 flex items-center gap-2 text-[13.5px] font-medium text-white/85"
-                  >
-                    <span className="text-[#ff7114] text-[12px]">→</span>
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </div>
